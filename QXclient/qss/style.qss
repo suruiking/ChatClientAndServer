@@ -1,0 +1,312 @@
+/* ========================================================
+   第一部分：登录窗口样式 (LoginWindow)
+   (保持不变)
+   ======================================================== */
+
+/* 登录窗口背景 */
+QWidget#LoginWindow {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #e7f6ff,
+                                stop:0.5 #f4f9ff,
+                                stop:1 #ffffff);
+    border-radius: 16px;
+}
+
+/* 顶部 LOGO */
+QLabel#labelLogo {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* 账号 / 密码输入框 */
+QLineEdit#lineEditAccount,
+QLineEdit#lineEditPassword {
+    background-color: #f5f7fb;
+    border-radius: 18px;
+    border: 1px solid #e1e5f2;
+    padding-left: 36px;
+    padding-right: 8px;
+    min-height: 36px;
+    selection-background-color: #2d77e5;
+}
+
+/* 账号图标 */
+QLineEdit#lineEditAccount {
+    background-repeat: no-repeat;
+    background-position: 10px center;
+}
+
+/* 密码图标 */
+QLineEdit#lineEditPassword {
+    background-repeat: no-repeat;
+    background-position: 10px center;
+}
+
+/* Host / Port 小字设置 */
+QLabel#labelHost, QLabel#labelPort,
+QLineEdit#lineEditHost, QLineEdit#lineEditPort {
+    color: #9ba4c0;
+    font-size: 11px;
+}
+QLineEdit#lineEditHost, QLineEdit#lineEditPort {
+    background-color: transparent;
+    border: 1px solid #dde2f0;
+    border-radius: 10px;
+    min-height: 24px;
+    padding: 2px 6px;
+}
+
+/* 登录按钮 */
+QPushButton#btnLogin {
+    background-color: #0084ff;
+    color: white;
+    border-radius: 20px;
+    min-height: 40px;
+    font-weight: 600;
+    border: none;
+}
+QPushButton#btnLogin:hover { background-color: #0a8fff; }
+QPushButton#btnLogin:pressed { background-color: #0070d9; }
+
+/* 注册按钮 */
+QPushButton#btnRegister {
+    background: transparent;
+    border: none;
+    color: #2d77e5;
+}
+QPushButton#btnRegister:hover { text-decoration: underline; }
+
+/* 全局按钮微调 */
+QPushButton {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+
+/* ========================================================
+   第二部分：主界面样式 (MainWindow)
+   (针对图二 image_67d7c1.png 风格进行的深度优化)
+   ======================================================== */
+
+/* 全局设置 */
+QMainWindow {
+    background-color: #ffffff;
+}
+QWidget {
+    font-family: "Segoe UI", "Microsoft YaHei";
+    color: #1e293b; /* Slate-800 深色字体 */
+}
+
+/* ==================== 侧边栏 (Sidebar) ==================== */
+#widgetSidebar {
+    background-color: #ffffff;
+    border-right: 1px solid #f1f5f9; /* 极淡的分割线 */
+}
+
+/* 侧边栏按钮 */
+#btnSideMsg, #btnSideFriends {
+    border: none;
+    border-radius: 16px;
+    background-color: transparent;
+    padding: 10px;
+}
+#btnSideMsg:hover, #btnSideFriends:hover {
+    background-color: #f8fafc;
+}
+/* 选中状态：更淡的蓝色背景 + 强调色图标(需要在代码里控制图标变色，或者这里只控制背景) */
+#btnSideMsg:checked, #btnSideFriends:checked {
+    background-color: #eff6ff;
+    border: none;
+}
+
+/* ==================== 顶部栏 (Top Bar) ==================== */
+#widgetTopBar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+#btnTopSearch, #btnTopNotify {
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+}
+#btnTopSearch:hover, #btnTopNotify:hover {
+    background-color: #f1f5f9;
+}
+
+/* 在线状态胶囊 */
+#widgetStatusPill {
+    background-color: #ffffff;
+    border: 1px solid #bbf7d0; /* Green-200 */
+    border-radius: 16px;
+}
+#labelStatusDot {
+    background-color: #22c55e; /* Green-500 */
+    border-radius: 4px;
+}
+#labelStatusText {
+    color: #16a34a; /* Green-600 */
+    font-weight: bold;
+}
+
+
+/* ==================== 聊天列表 (Chat List) ==================== */
+#widgetChatList {
+    background-color: #ffffff;
+    border-right: 1px solid #f8fafc; /* 非常淡的分割线，几乎不可见 */
+}
+
+/* "Message" 标题 */
+#labelMessageTitle {
+    color: #0f172a;
+    font-weight: 800; /* 加粗 */
+    font-size: 18px;
+}
+
+/* 编辑按钮 */
+#btnChatListEdit {
+    border-radius: 8px;
+    border: none;
+    background-color: transparent;
+}
+#btnChatListEdit:hover {
+    background-color: #f1f5f9;
+}
+
+/* 聊天列表控件 */
+#listWidgetChat {
+    border: none;
+    background-color: transparent;
+    outline: none;
+}
+#listWidgetChat::item {
+    height: 60px; /* 增加列表项高度 */
+    padding: 5px;
+    margin: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    /* 不在样式里写死颜色，改由代码通过 setForeground 控制
+       这样可以在有未读时把整行文字变红 */
+}
+#listWidgetChat::item:hover {
+    background-color: #f8fafc;
+}
+/* 选中项样式：完全复刻图二 */
+#listWidgetChat::item:selected {
+    background-color: #f1f5f9; /* 淡灰背景 */
+    border: 1px solid #cbd5e1; /* 选中时的边框 */
+    color: #0f172a; /* 选中后文字变黑 */
+}
+
+/* ==================== 聊天主区域 (Right Area) ==================== */
+#widgetChatArea {
+    background-color: #ffffff;
+}
+
+/* 顶部聊天对象信息栏 */
+#widgetChatTargetHeader {
+    border-bottom: 1px solid #f8fafc;
+    background-color: #ffffff;
+    min-height: 70px;
+}
+#labelTargetName {
+    font-weight: bold;
+    font-size: 16px;
+    color: #0f172a;
+}
+#labelTargetAvatar {
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+/* 消息列表区域 */
+#listWidgetMessages {
+    border: none;
+    background-color: transparent;
+    outline: none;
+}
+
+#listWidgetMessages::item {
+    border: none;
+    background-color: transparent;
+}
+
+#listWidgetMessages::item:selected {
+    border: none;
+    background-color: transparent;
+}
+
+#listWidgetMessages::item:hover {
+    background-color: transparent;
+}
+
+/* ==================== 底部输入区 (Input Area) - 重点修改 ==================== */
+#widgetInputArea {
+    background-color: #ffffff;
+    border-top: 1px solid transparent; /* 不需要顶部边框，保持干净 */
+}
+
+/* 工具栏图标 (Folder, Smile) */
+#btnToolFolder, #btnToolSmile {
+    border: none;
+    border-radius: 8px;
+    padding: 6px;
+    background-color: transparent;
+    margin-bottom: 5px; /* 与输入框拉开一点距离 */
+}
+#btnToolFolder:hover, #btnToolSmile:hover {
+    background-color: #f1f5f9;
+}
+
+/* 输入框 */
+#lineEditMessage {
+    border: none;
+    background-color: transparent;
+    font-size: 14px;
+    color: #334155;
+    padding: 0px; /* 移除内边距，让光标靠左 */
+    margin-right: 10px;
+}
+
+/* 发送按钮 - 高饱和度紫色 */
+#btnSend {
+    background-color: #6366f1; /* Indigo-500 */
+    color: white;
+    border-radius: 10px; /* 稍微圆一点 */
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    padding: 0px; /* 文字居中由布局控制 */
+    min-width: 80px;
+}
+#btnSend:hover {
+    background-color: #4f46e5; /* Indigo-600 */
+    margin-top: 1px; /* 简单的点击按压效果模拟 */
+}
+#btnSend:pressed {
+    background-color: #4338ca; /* Indigo-700 */
+}
+
+QScrollBar:vertical {
+    border: none;
+    background: transparent;
+    width: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #cbd5e1;
+    border-radius: 3px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #94a3b8;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: transparent;
+}
