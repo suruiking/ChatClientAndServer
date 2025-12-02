@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>res/pp1.png</file>
+        <file>res/staff_1024.jpg</file>
+    </qresource>
+    <qresource prefix="/qss">
+        <file>qss/server_style.qss</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,279 @@
+/* ========================================================
+   服务器控制台样式表 (ChatServer Control Panel)
+   风格：现代、简洁、专业
+   ======================================================== */
+
+/* ==================== 全局设置 ==================== */
+QMainWindow {
+    background-color: #f8fafc;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+QWidget {
+    color: #1e293b;
+    font-size: 13px;
+}
+
+/* ==================== 顶部控制区 ==================== */
+#widgetTop {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 0px;
+}
+
+#labelPort {
+    color: #475569;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#editPort {
+    background-color: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #0f172a;
+    min-width: 100px;
+    max-width: 100px;
+}
+
+#editPort:focus {
+    background-color: #ffffff;
+    border-color: #6366f1;
+    outline: none;
+}
+
+#editPort:hover {
+    border-color: #cbd5e1;
+}
+
+/* ==================== 启动/停止按钮 ==================== */
+#btnStart {
+    background-color: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+#btnStart:hover {
+    background-color: #4f46e5;
+}
+
+#btnStart:pressed {
+    background-color: #4338ca;
+}
+
+/* 停止状态（如果需要在代码里动态切换样式，可以用 setProperty） */
+#btnStart[state="stopped"] {
+    background-color: #ef4444;
+}
+
+#btnStart[state="stopped"]:hover {
+    background-color: #dc2626;
+}
+
+/* ==================== 状态标签 ==================== */
+#labelStatus {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* 运行中状态（可通过 setProperty 动态切换） */
+#labelStatus[state="running"] {
+    color: #16a34a;
+    background-color: #dcfce7;
+    border-color: #86efac;
+}
+
+#labelStatus[state="stopped"] {
+    color: #ef4444;
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+}
+
+/* ==================== 分组框 (QGroupBox) ==================== */
+QGroupBox {
+    font-weight: 700;
+    font-size: 15px;
+    color: #0f172a;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    margin-top: 12px;
+    padding-top: 16px;
+    background-color: #ffffff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 16px;
+    padding: 0px 8px;
+    background-color: #ffffff;
+    color: #475569;
+}
+
+/* ==================== 在线客户端列表 ==================== */
+#listClients {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+#listClients::item {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 2px 0px;
+    color: #334155;
+    background-color: transparent;
+}
+
+#listClients::item:hover {
+    background-color: #f1f5f9;
+}
+
+#listClients::item:selected {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    font-weight: 600;
+}
+
+#listClients::item:selected:hover {
+    background-color: #c7d2fe;
+}
+
+/* ==================== 运行日志区域 ==================== */
+#textLog {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 日志滚动条 */
+#textLog QScrollBar:vertical {
+    border: none;
+    background: #1e293b;
+    width: 8px;
+    border-radius: 4px;
+}
+
+#textLog QScrollBar::handle:vertical {
+    background: #475569;
+    border-radius: 4px;
+    min-height: 30px;
+}
+
+#textLog QScrollBar::handle:vertical:hover {
+    background: #64748b;
+}
+
+#textLog QScrollBar::add-line:vertical,
+#textLog QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+#textLog QScrollBar::add-page:vertical,
+#textLog QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+/* ==================== 菜单栏 ==================== */
+QMenuBar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 4px;
+}
+
+QMenuBar::item {
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: #f1f5f9;
+}
+
+/* ==================== 状态栏 ==================== */
+QStatusBar {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* ==================== 滚动条（全局） ==================== */
+QScrollBar:vertical {
+    border: none;
+    background: #f1f5f9;
+    width: 10px;
+    border-radius: 5px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #cbd5e1;
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #94a3b8;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background: #f1f5f9;
+    height: 10px;
+    border-radius: 5px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #cbd5e1;
+    border-radius: 5px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #94a3b8;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: transparent;
+}
+
+
